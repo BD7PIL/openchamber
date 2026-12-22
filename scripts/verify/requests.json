@@ -30,7 +30,7 @@
     "GET /api/openchamber/received-pages",
     "GET /api/openchamber/render/later",
     "GET /api/openchamber/session-index/children",
-    "GET /api/openchamber/share-pages/waiting",
+    "GET /api/openchamber/share-pages/sent",
     "GET /api/openchamber/spaces",
     "GET /api/opencode/compatibility",
     "GET /api/opencode/health",
@@ -223,6 +223,9 @@
   "chat.draft": [
     "DELETE /api/session-drafts/:id",
     "GET /api/command",
+    "GET /api/config/command-configs",
+    "GET /api/config/plugins",
+    "GET /api/config/skills/catalog",
     "GET /api/debug/location",
     "GET /api/fs/find-by-name",
     "GET /api/fs/stat",
@@ -577,6 +580,8 @@
   ],
   "composer.android-keyboard": [
     "POST /api/session-knowledge/sync",
+    "POST /api/session/:sessionId/agent",
+    "POST /api/session/:sessionId/model",
     "POST /api/sessions/:id/message-sent"
   ],
   "composer.attach": [
@@ -713,6 +718,7 @@
     "GET /api/config/skills/catalog",
     "GET /api/environment",
     "GET /api/info",
+    "GET /api/openchamber/update-check",
     "GET /api/terminal/shells",
     "POST /api/session",
     "POST /api/session-knowledge/sync",
@@ -750,6 +756,7 @@
     "GET /api/fs/find-by-name",
     "GET /api/fs/stat",
     "GET /api/info",
+    "GET /api/openchamber/update-check",
     "GET /api/terminal/shells",
     "GET /api/tts/say/status",
     "GET /api/voice/keys",
@@ -846,7 +853,6 @@
     "GET /api/git/toplevel",
     "GET /api/git/worktrees/bootstrap-status",
     "GET /api/openchamber/update-check",
-    "GET /api/opencode/upgrade-status",
     "POST /api/git/apply-hunk",
     "POST /api/git/integrate",
     "POST /api/session/:sessionID"
@@ -952,7 +958,8 @@
     "GET /api/git/toplevel",
     "GET /api/git/worktrees/bootstrap-status",
     "POST /api/git/integrate",
-    "POST /api/session/:sessionID"
+    "POST /api/session/:sessionID",
+    "PUT@step /api/config/settings"
   ],
   "files.contents": [
     "GET /api/fs",
@@ -1000,7 +1007,6 @@
     "GET /api/fs/stat",
     "GET /api/git/file-diff",
     "GET /api/openchamber/update-check",
-    "GET /api/opencode/upgrade-status",
     "POST /api/session/:sessionID"
   ],
   "files.toolbar": [
@@ -1015,10 +1021,6 @@
     "POST /api/fs/write"
   ],
   "files.tree": [
-    "GET /api/command",
-    "GET /api/config/command-configs",
-    "GET /api/config/plugins",
-    "GET /api/config/skills/catalog",
     "GET /api/environment",
     "GET /api/event",
     "GET /api/fs",
@@ -1062,6 +1064,7 @@
     "GET /api/git/toplevel",
     "GET /api/git/worktrees/bootstrap-status",
     "GET /api/openchamber/update-check",
+    "GET /api/opencode/upgrade-status",
     "POST /api/git/branch-push-status",
     "POST /api/git/branches",
     "POST /api/git/checkout",
@@ -1374,6 +1377,8 @@
   "model-picker.actions": [
     "GET /api/command",
     "GET /api/config/command-configs",
+    "GET /api/config/plugins",
+    "GET /api/config/skills/catalog",
     "GET /api/debug/location",
     "GET /api/git/branches",
     "GET /api/info",
@@ -1725,11 +1730,9 @@
   ],
   "sync.live": [
     "GET /api/event",
-    "GET /api/experimental/session",
     "GET /api/fs/list",
     "GET /api/openchamber/update-check",
     "GET /api/opencode/upgrade-status",
-    "GET /api/quota/:providerId",
     "POST /api/session/:sessionID"
   ],
   "sync.manage": [
@@ -1849,7 +1852,9 @@
     "GET /api/fs/find-by-name",
     "GET /api/fs/stat",
     "GET /api/openchamber/update-check",
+    "GET /api/opencode/upgrade-status",
     "GET /api/session/:sessionID/message/:messageID",
+    "POST /api/guests/updates/check",
     "POST /api/openchamber/sessions/:sessionId/metadata/compare-and-set",
     "POST /api/session/:sessionID"
   ],
@@ -1914,6 +1919,7 @@
     "GET /api/info",
     "GET /api/openchamber/update-check",
     "GET /api/openchamber/workflows",
+    "GET /api/opencode/upgrade-status",
     "GET /api/terminal/shells",
     "POST /api/openchamber/workflows/:runId/:action",
     "POST /api/session/:sessionID"
